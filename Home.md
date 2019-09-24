@@ -1,3 +1,3 @@
 Welcome to the DevLife wiki!
 
-* [2019 WIL](https://github.com/gizingun/DevLife/wiki/2019-WIL)
+* [2019 MIL](https://github.com/gizingun/DevLife/wiki/2019-MIL)
