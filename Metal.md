@@ -1,1 +1,17 @@
-.
+# Hello, Metal!
+
+## What is Rendering?
+
+3D Rendering이란?
+- 3차원 데이터로 2차원 이미지를 생성하는 과정
+
+Vertex란?
+- 3차원 공간상의 좌표
+
+간단한 렌더링 과정
+- Model 데이터(vertices)를 load -> GPU에게 vertices 전달 -> GPU는 vertices를 가지고 최종 이미지를 생성 (with sahder functions) -> 결과물을 CPU에 전달 -> 화면에 표시
+- 데이터(vertices)로 부터 화면에 보이지는 최종 이미지를 생성하는 과정을 **rendering pipeline** 라고 함
+- **rendering pipeline**은 programmable / non-programmable function을 포함
+- programmable functions은 **vertex functions**와 **fragment functions**로 나뉨
+- **Intialize Metal -> Load a model -> Set up the pipeline -> Render**
+
