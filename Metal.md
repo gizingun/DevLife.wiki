@@ -15,3 +15,6 @@ Vertex란?
 - programmable functions은 **vertex functions**와 **fragment functions**로 나뉨
 - **Intialize Metal -> Load a model -> Set up the pipeline -> Render**
 
+Frame이란 무엇인가
+- 
+
