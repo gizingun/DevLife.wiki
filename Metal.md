@@ -20,6 +20,14 @@ Metal의 렌더링에 대해
 Frame이란 무엇인가
 - 영상을 구성하는 하나의 이미지 (개념적으로 영상은 단위 시간당 이미지로 생각할 수 있음)
 
+Queue, Bufferes and Encoders
+- 매 frame에 command buffer를 만들고 최소 한개의 render command encoder를 만든다.
+  - 미리만든 shader functions나 pipeline states와 같은 객체를 가리키는 lightweight 객체
+
 Shader Functions란
 - GPU에서 수행되는 작은 프로그램
 - C++의 subset인 Metal Shading Language로 작성
+
+Pipeline state
+- GPU에 pipeline state를 셋팅하면, state가 바뀌기기전에는 아무것도 바뀌지 않을것이라는 걸 알려줌
+  - 더 효율적으로 렌더링
