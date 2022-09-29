@@ -17,7 +17,7 @@
 - 간단한 Metal 랜더링 과정
   - **Intialize Metal -> Load a model -> Set up the pipeline -> Render**
 
-#### ㅜFrame이란 무엇인가
+#### Frame이란 무엇인가
 - 영상을 구성하는 하나의 이미지 (개념적으로 영상은 단위 시간당 이미지로 생각할 수 있음)
 
 #### Queue, Bufferes and Encoders
