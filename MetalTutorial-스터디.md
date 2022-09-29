@@ -1,8 +1,13 @@
-# Hello, Metal!
 
+## Hello, Metal!
 ### MetalView
-
+* MetalKit은 Metal사용을 쉽게해주는 framework
+* MetalKit에는 **MTKView**가 있음
+  * convenience methods for loading textures, working with Metal buffers and interfacing with another useful framework: Model I/O
  
+#### The Model
+* Model I/O는 Metal + SceneKit
+  * 주 목적은 3D 모델의 로드 (made by 블랜더 마야 등의 3D 모델 툴)
 
 #### 3D Rendering이란?
 - 3차원 데이터로 2차원 이미지를 생성하는 과정
