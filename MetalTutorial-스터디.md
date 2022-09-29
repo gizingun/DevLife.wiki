@@ -37,10 +37,10 @@
 ### Rendering
 - 3차원 데이터로 2차원 이미지를 생성하는 과정
 
-#### Vertex란?
+### Vertex란?
 - 3차원 공간상의 좌표
 
-#### Metal의 렌더링에 대해
+### Metal의 렌더링에 대해
 - device: MTLDevice은 GPU 하드웨어의 abstraction
 - Model 데이터(vertices)를 load -> GPU에게 vertices 전달 -> GPU는 vertices를 가지고 최종 이미지를 생성 (with sahder functions) -> 결과물을 CPU에 전달 -> 화면에 표시
 - 데이터(vertices)로 부터 화면에 보이지는 최종 이미지를 생성하는 과정을 **rendering pipeline** 라고 함
@@ -51,7 +51,7 @@
 
 ## 3D Models
 
-#### 3D File Formats
+### 3D File Formats
 - .obj
   - 거의 대부분의 3D 앱이 지원. animation과 vertext color를 지원하지 않음
 - .glTF
