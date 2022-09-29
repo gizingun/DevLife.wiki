@@ -1,6 +1,8 @@
 # Hello, Metal!
 
-## What is Rendering?
+### MetalView
+
+ 
 
 #### 3D Rendering이란?
 - 3차원 데이터로 2차원 이미지를 생성하는 과정
