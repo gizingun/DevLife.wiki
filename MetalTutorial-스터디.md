@@ -9,7 +9,24 @@
 * Model I/O는 Metal + SceneKit
   * 주 목적은 3D 모델의 로드 (made by 블랜더 마야 등의 3D 모델 툴)
 
+#### Queue, Buffers and Encoders
+* 각 Frame은 commands로 구성
+* commands는 render command encoder가 구성
+* command buffer는 command encoder들을 구성 
+* command queue는 command buffer들을 구성
+  * command queue와 device는 보통 앱 시작전에 구성
+
+<img width="1000" alt="스크린샷 2022-09-29 오후 1 47 53" src="https://user-images.githubusercontent.com/10703532/192941304-105ecc88-632c-4324-9cc0-9e9831127792.png">
+
+* 매 Frame에서는 최소 한개의 command buffer와 command encoder 생성
+  * light weight 객체 (shader func이나 pipeline state등을 point)
+
+<img width="1000" alt="스크린샷 2022-09-29 오후 1 53 08" src="https://user-images.githubusercontent.com/10703532/192941986-d546e8b9-efe4-4f01-8a3c-5d50185ce583.png">
+
+
 #### 3D Rendering이란?
+
+
 - 3차원 데이터로 2차원 이미지를 생성하는 과정
 
 #### Vertex란?
