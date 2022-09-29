@@ -6,5 +6,5 @@
 
 ### iOS
 ***
-* [Metal](https://github.com/gizingun/DevLife/wiki/Metal)
+* [Metal](https://github.com/gizingun/DevLife/wiki/MetalTutorial-%EC%8A%A4%ED%84%B0%EB%94%94)
 
