@@ -51,3 +51,13 @@
 - vertex order
   * .obj에서는 일반적으로 반시계 (counter-clockwise)
   * 반시계로 구성되야 face가 나를 향함
+
+### 3D Models에 대해
+- 3d 모델은 vertex들로 구성
+  * 각 vertex는 3d 공간상에서의 position
+- 3d 모델링 앱에서 face를 polygons, quards 등 다양하게 만들수는 있지만 Model I/O를 통해 import 시에는 triangle로 로드
+- Triangle이 GPU 기본 형식
+- 3D 모델 형식의 종류는 많음. Apple의 AR모델은 USD format 사용 (in USDZ)
+- Vertex descriptor는 버퍼의 format에 대한 정보를 알려주는 역할 (describe)
+- model은 최소 하나의 submesh로 구성
+- GPU는 NDC(Normalized Device Coordinates)에 렌더링
