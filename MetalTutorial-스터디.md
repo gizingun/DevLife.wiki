@@ -63,4 +63,14 @@
 - .usd
   - Pixar 에서 도입한 확장 가능한 오픈소스. USD는 많은 모델과 파일을 참조하는 파일, .usdz 는 USD의 아카이프 파일. 애플에서는 USDZ 포맷을 AR 모델로 사용
 
+### The `.obj` File Format
+- mtllib : 연관된 `.mtl` 파일이름
+- g : vertices 그룹 시작점
+- v : vertex
+- vn : surface normal
+- vt : uv 좌표
+- usemtl : material 이름 (surface 정보를 제공하는 - label정도로 인식하면 될듯)
+- f : face를 정의 (vertex/texture/normal index)
+- s : smoothing
 
+### The `.mtl` File Format
