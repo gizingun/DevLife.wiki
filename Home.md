@@ -6,5 +6,7 @@
 
 ### iOS
 ***
-* [MetalTutorial](https://github.com/gizingun/DevLife/wiki/MetalTutorial-%EC%8A%A4%ED%84%B0%EB%94%94)
+* MetalTutorial
+  - [Hello Metal](https://github.com/gizingun/DevLife/wiki/Hello-Metal)
+  - [3D Models](https://github.com/gizingun/DevLife/wiki/3D-Models)
 
