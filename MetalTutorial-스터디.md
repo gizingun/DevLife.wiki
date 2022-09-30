@@ -74,3 +74,34 @@
 - s : smoothing
 
 ### The `.mtl` File Format
+- newmtl [material 이름] : 해당 이름의 material 정보 그룹을 나타냄
+- kd : diffuse color
+- ka : ambient color
+- ks : specular color
+
+### Vertex descriptor
+- object를 생성하는 일반적인 방법
+  * format (ex - float3인지 float2인지?)
+  * offset(지정된 버퍼에서 데이터를 로드하기 위해 시작하는 위치)
+  * bufferIndex (어느 버퍼를 사용할지) 
+    - Metal에서 버퍼는 31개 가능
+  * stride (개별 데이터의 bytes간격)
+
+### Metal Coordinate System
+- NDC (Normalized Device Coordinate) system
+  * 2-unit wide by 2-unit wide by 1-unit deep box
+
+<img width="1000" alt="스크린샷 2022-09-30 오전 10 30 58" src="https://user-images.githubusercontent.com/10703532/193170721-b299fa09-1950-4b21-bf79-f317a345d898.png">
+
+### Submeshes
+- plane (with 4 vertices, 2 materials)
+  * (아래그림)2번째 material정보는 버퍼의 시작으로부터 Uint * 3 떨어진 위치에서 시작
+
+<img width="1000" alt="스크린샷 2022-09-30 오전 10 41 02" src="https://user-images.githubusercontent.com/10703532/193171788-b784ea73-f379-44af-ae3b-c91de445483d.png">
+<img width="1000" alt="스크린샷 2022-09-30 오전 10 41 06" src="https://user-images.githubusercontent.com/10703532/193171795-31d84118-f8d3-42a1-af6c-7fcae1ded0c8.png">
+
+### Winding Order
+- vertex order
+  * .obj에서는 일반적으로 반시계 (counter-clockwise)
+  * 반시계로 구성되야 face가 나를 향함
+
