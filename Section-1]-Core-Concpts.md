@@ -43,4 +43,21 @@
     <img width="800" alt="스크린샷 2022-10-17 오전 10 53 27" src="https://user-images.githubusercontent.com/10703532/196074119-951b0cde-65d2-4cf2-a27a-d1abeec7491c.png">
     <img width="800" alt="스크린샷 2022-10-17 오전 10 53 32" src="https://user-images.githubusercontent.com/10703532/196074124-6e0fa691-7ab9-48ba-b56f-af50d7f40566.png">
 
+* The Swift compiler
+  - source code를 실행가능한 object code로 변환. on LLVM
+  - **lowering**
+    ```
+    [Parse]
+    - swift source code를 token으로 분해 (make AST[Abstract syntax tree])
+
+    [Semantic Anlysis(Sema)]
+    - 생성된 AST 분석 (이때 **type checking** 수행)
+    - 타입체킹이 끝난 AST를 **SILGen**에 전달
+
+    [SILGen]
+    - SIL : Swift Intermediate Language
+
+    ```
+
+
 
