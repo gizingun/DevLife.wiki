@@ -25,10 +25,22 @@
 
 * Multi-paradigm
   - wwdc에서 시연을 통해 "현대 언어" 특성을 소개
-  ```
-  - functionally mapped srtring  to SpriteKit images
-    - 이모티콘도 문자열처럼 사용할수 있는부분?
-  - 복잡하고 거대한 object-oriented frameworks (UIKit, CoreData, SpriteKit ..) 핸들링 (?)
-    - 기존 framework (UIKit 등) 을 핸들링 하는 부분을 현대 언어의 특성이라고 표현한건가?
-  - map, reduce, filter와 같은 "Higher-Order Function" 
-  ```
+    ```
+    - functionally mapped srtring  to SpriteKit images
+      - 이모티콘도 문자열처럼 사용할수 있는부분?
+    - 복잡하고 거대한 object-oriented frameworks (UIKit, CoreData, SpriteKit ..) 핸들링 (?)
+      - 기존 framework (UIKit 등) 을 핸들링 하는 부분을 현대 언어의 특성이라고 표현한건가?
+    - map, reduce, filter와 같은 "Higher-Order Function" 
+    ```
+  - 명령형 vs 함수형
+    - 개선된 버전에서 total은 immutable로 선언되어 추후 변경의 걱정을 할 필요가 없음
+    <img width="800" alt="스크린샷 2022-10-17 오전 11 06 50" src="https://user-images.githubusercontent.com/10703532/196074015-4a08db2a-16bb-4bd1-8e9d-f01d22d28ac4.png">
+    <img width="800" alt="스크린샷 2022-10-17 오전 11 06 53" src="https://user-images.githubusercontent.com/10703532/196074024-b55af2b3-02f6-4684-9dd9-50cfc8137f23.png">
+
+    - 예) 음수가 나오는 경우 accumulate 중지해야하는 경우라면?
+      - ealry return 개선, swift mutation model 활용해서 var -> let으로 선언가능하도록 개선
+    <img width="800" alt="스크린샷 2022-10-17 오전 10 53 07" src="https://user-images.githubusercontent.com/10703532/196074097-a1dd3cac-23da-400e-a0e8-b407ad4f670d.png">
+    <img width="800" alt="스크린샷 2022-10-17 오전 10 53 27" src="https://user-images.githubusercontent.com/10703532/196074119-951b0cde-65d2-4cf2-a27a-d1abeec7491c.png">
+    <img width="800" alt="스크린샷 2022-10-17 오전 10 53 32" src="https://user-images.githubusercontent.com/10703532/196074124-6e0fa691-7ab9-48ba-b56f-af50d7f40566.png">
+
+
