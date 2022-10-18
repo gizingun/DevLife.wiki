@@ -46,6 +46,11 @@
 * The Swift compiler
   - source code를 실행가능한 object code로 변환. on LLVM
   - **lowering**
+
+<p align="center">
+<img width="300" alt="스크린샷 2022-10-18 오후 11 36 20" src="https://user-images.githubusercontent.com/10703532/196461153-72dfb261-8256-4e7f-8296-e16e7f6e8193.png">
+</p>
+
     ```
     [Parse]
     - swift source code를 token으로 분해 (make AST[Abstract syntax tree])
@@ -56,8 +61,34 @@
 
     [SILGen]
     - SIL : Swift Intermediate Language
+            basic computation block을 포함 -> reference count, dispatch rule 등을 이해
+            raw / canonical 두가지의 SIL 존재
+            source location 정보를 포함 -> 의미있는 에러 생산에 사용됨
 
+      - raw SIL은 AST로부터 raw SIL을 생성. 이는 최적화와 진단을 수행하지 않고, 어느 정도 오류를 내포하고 있으며, 이 코드로 네이티브 코드를 생성할 수 없음
+      - canonical SIL은 AST로부터 canonical SIL을 생성합니다. 최적화 및 진단을 수행한 결과를 생성하고, 네이티브 코드 생성이 가능
+
+    [IRGen]
+    - SIL을 LLVM의 IR(Intermidediate representation)으로 변환하는 툴, LLVM IR은 swift의 특성을 모름 (type 등의 정보)
+
+    [LLVM]
+    - IR -> machine instructions (ARM, x86 ..)
     ```
+  - 기타 툴(fommatter, refactoring tool, documentation generator and syntax highlighter)은 예를 들면 AST와 같은 중간결과물을 사용
+    - LLVM 및 Clang 컴파일 도입 이전에는 위의 툴들은 각각 다른 Parser를 사용
+
+* The masic of SIL
+  - SILGen 혁신 (개인적인 의역 - 새로웠다정도의 의미)
+    - 언어적 특성을 알 수 있는 중간 언어로의 번역은 성능개선이나 최적화등을 하는데 테스트 가능하도록 했다
+  - **Overflow detection**
+    - 컴파일 타임에 overflow 검출 (SILgen pass)
+
+<p align="center">
+<img width="700" alt="스크린샷 2022-10-18 오후 11 40 06" src="https://user-images.githubusercontent.com/10703532/196462103-b8d9d4fd-6ab6-4e9e-b2ad-571c66f64ea7.png">
+</p>
+
+  - **Definite initialization**
+    - swift는 메모리가 초기화 되기전에 접근이 불가능함 (safe language)
 
 
 
