@@ -87,14 +87,38 @@
 <img width="700" alt="스크린샷 2022-10-18 오후 11 40 06" src="https://user-images.githubusercontent.com/10703532/196462103-b8d9d4fd-6ab6-4e9e-b2ad-571c66f64ea7.png">
 </p>
 
-  - **Definite initialization**
+  - Definite initialization
     - swift는 메모리가 초기화 되기전에 접근이 불가능함 (safe language)
     - SILGen을 통해 초기회되기전에 접근하는 상황을 인지가능하기 때문
-  - **Allocation and devirtualization**
+  - Allocation and devirtualization
     - SILGen은 allocation과 method call의 최적화를 도움
 
 <p align="center">
 <img width="1200" alt="스크린샷 2022-10-21 오전 10 59 35" src="https://user-images.githubusercontent.com/10703532/197093411-050d3beb-1298-4005-8a21-ecde3121a5e6.png">
 </p>
 
+  - Raw SIL
+    ```
+    swiftc -O -emit-silgen magic.swift > magic.rawsil
+    ```
+    위의 방법으로 Raw SIL 생성 가능 (아래의 사진은 magic test함수 부분의 발췌)
 
+<p align="center">
+<img width="1232" alt="스크린샷 2022-10-21 오전 11 22 18" src="https://user-images.githubusercontent.com/10703532/197096399-a1b3a3b2-a645-4638-8d54-f8fcc1703d87.png">
+</p>
+
+    - label **bb0** basic block을 나타냄 (하나의 로직[computation] 수행 단위)
+      - if / else가 사용된다면 2개의 basic block이 생성됨
+    - %1, %1 은 가상 레지스터를 나타냄 (Single Static Assignment 형태 - 사용제약이 없고, 재사용되지 않음)
+    - allocating, assigning, calliong, deallocating 등을 알 수 있음
+
+
+  - Canocical SIL
+    - -O 를 통해 최적화 off
+    ```
+    swiftc -O -emit-sil magic.swift > magic.sil
+    ```
+
+<p align="center">
+<img width="1221" alt="스크린샷 2022-10-21 오전 11 33 53" src="https://user-images.githubusercontent.com/10703532/197097798-58a195bc-60ef-43cb-b019-d443af20417e.png">
+</p>
