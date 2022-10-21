@@ -65,8 +65,8 @@
             raw / canonical 두가지의 SIL 존재
             source location 정보를 포함 -> 의미있는 에러 생산에 사용됨
 
-      - raw SIL은 AST로부터 raw SIL을 생성. 이는 최적화와 진단을 수행하지 않고, 어느 정도 오류를 내포하고 있으며, 이 코드로 네이티브 코드를 생성할 수 없음
-      - canonical SIL은 AST로부터 canonical SIL을 생성합니다. 최적화 및 진단을 수행한 결과를 생성하고, 네이티브 코드 생성이 가능
+      - raw SIL은 AST로부터 raw SIL을 생성. 이는 최적화와 진단을 수행하지 않고, 어느 정도 오류를 내포하고 있으며, 이 코드로 네이티브 코드를 생성하는데 사용할 수 없음
+      - canonical SIL은 데이터 흐름상의 에러가 제거된 상태이면서 최적화 및 진단을 수행한 결과, 네이티브 코드 생성하는데 사용 가능
 
     [IRGen]
     - SIL을 LLVM의 IR(Intermidediate representation)으로 변환하는 툴, LLVM IR은 swift의 특성을 모름 (type 등의 정보)
@@ -89,6 +89,12 @@
 
   - **Definite initialization**
     - swift는 메모리가 초기화 되기전에 접근이 불가능함 (safe language)
+    - SILGen을 통해 초기회되기전에 접근하는 상황을 인지가능하기 때문
+  - **Allocation and devirtualization**
+    - SILGen은 allocation과 method call의 최적화를 도움
 
+<p align="center">
+<img width="1200" alt="스크린샷 2022-10-21 오전 10 59 35" src="https://user-images.githubusercontent.com/10703532/197093411-050d3beb-1298-4005-8a21-ecde3121a5e6.png">
+</p>
 
 
