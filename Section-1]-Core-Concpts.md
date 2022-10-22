@@ -18,6 +18,7 @@
     ```swift
     print("hello, world")
     ```
+
   - Swift embraces the philosophy of progressive disclosure, which means you're exposed to only the language complexity you need (?)
     - 필요한 부분만 파악해서 사용할 수 있록 언어를 잘 만들었다 정도로 이해?
   - "Language without borders" "infinitely hackable" 추구 (?)
@@ -107,19 +108,23 @@
 <img width="1232" alt="스크린샷 2022-10-21 오전 11 22 18" src="https://user-images.githubusercontent.com/10703532/197096399-a1b3a3b2-a645-4638-8d54-f8fcc1703d87.png">
 </p>
 
+
     - label **bb0** basic block을 나타냄 (하나의 로직[computation] 수행 단위)
       - if / else가 사용된다면 2개의 basic block이 생성됨
     - %1, %1 은 가상 레지스터를 나타냄 (Single Static Assignment 형태 - 사용제약이 없고, 재사용되지 않음)
     - allocating, assigning, calliong, deallocating 등을 알 수 있음
-    - sample) https://github.com/gizingun/DevLife/blob/master/test.rawsil
+
 
   - Canocical SIL
     - -O 를 통해 최적화 off
     ```
     swiftc -O -emit-sil magic.swift > magic.sil
     ```
-    - sample) https://github.com/gizingun/DevLife/blob/master/test.sil
 
 <p align="center">
 <img width="1221" alt="스크린샷 2022-10-21 오전 11 33 53" src="https://user-images.githubusercontent.com/10703532/197097798-58a195bc-60ef-43cb-b019-d443af20417e.png">
 </p>
+
+  - Raw SIL, Canocical SIL sample
+    - Raw SIL : sample) https://github.com/gizingun/DevLife/blob/master/test.rawsil
+    - Canocical SIL : sample) https://github.com/gizingun/DevLife/blob/master/test.sil
