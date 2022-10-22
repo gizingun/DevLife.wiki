@@ -111,13 +111,14 @@
       - if / else가 사용된다면 2개의 basic block이 생성됨
     - %1, %1 은 가상 레지스터를 나타냄 (Single Static Assignment 형태 - 사용제약이 없고, 재사용되지 않음)
     - allocating, assigning, calliong, deallocating 등을 알 수 있음
-
+    - sample) https://github.com/gizingun/DevLife/blob/master/test.rawsil
 
   - Canocical SIL
     - -O 를 통해 최적화 off
     ```
     swiftc -O -emit-sil magic.swift > magic.sil
     ```
+    - sample) https://github.com/gizingun/DevLife/blob/master/test.sil
 
 <p align="center">
 <img width="1221" alt="스크린샷 2022-10-21 오전 11 33 53" src="https://user-images.githubusercontent.com/10703532/197097798-58a195bc-60ef-43cb-b019-d443af20417e.png">
