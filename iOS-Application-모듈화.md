@@ -1,7 +1,7 @@
 ### What is application modularization?
 - 모듈화란 코드를 재사용 하거나 팀간 서로 분리해서 작업하기 위해 코드베이스를 나누는 일
 
-#### GRIPiOS 모듈화 작업전 다른 방법 리서치 내용
+#### GRIPiOS 모듈화 리서치
 1) **multi 프로젝트 방식 (depoend only submodule)**
     * 각 모듈의 의존성 이슈로 프로토타입 진행하지 않음 (skip)
       - 페이지 하단의 그림과 같이 참조되어야 하므로 적합하지 않은 방식이라고 판단
