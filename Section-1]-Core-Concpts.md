@@ -1,5 +1,5 @@
-### Introduction
-* 초기 목표
+## Introduction
+#### 초기 목표
   - 최신 언어 특성 반영
   - automatic memory management
   - Defining as much of the language as possible in the library instead of the compiler (?)
@@ -8,11 +8,11 @@
     - 타입 세이프티
   - 진입장벽 최소화
 
-* Swift.org
+#### Swift.org
   - swift toolchain 다운로드 가능
   - swift 발전의 장 (커뮤니티가 언어에 대해 제안하고 구현해서 반영하는 장소로서의 기능)
 
-* Easy onboarding
+#### Easy onboarding
   - 강력한 타입추론과 boilerplate의 불필요성 (간결성?)은 스크립트 언어로 보이게 해줌
     - (예시로 hello world 하나가지고 참 생색은...)
     ```swift
@@ -24,14 +24,15 @@
   - "Language without borders" "infinitely hackable" 추구 (?)
     - c와 python과 스크립트와 호환성을 높임 : 뒷장에서 살펴보겠지..?
 
-* Multi-paradigm
+#### Multi-paradigm
   - wwdc에서 시연을 통해 "현대 언어" 특성을 소개
     ```
     - functionally mapped srtring  to SpriteKit images
-      - 이모티콘도 문자열처럼 사용할수 있는부분?
+      * 이모티콘이나 이미지도 코드상으로 문자열처럼 사용할수 있는부분?을 의미하는것일까?
     - 복잡하고 거대한 object-oriented frameworks (UIKit, CoreData, SpriteKit ..) 핸들링 (?)
-      - 기존 framework (UIKit 등) 을 핸들링 하는 부분을 현대 언어의 특성이라고 표현한건가?
+      * 기존 framework (UIKit 등) 을 핸들링 하는 부분을 현대 언어의 특성이라고 표현한건가?
     - map, reduce, filter와 같은 "Higher-Order Function" 
+      * HOF란? [1) 하나 이상의 함수를 인자로 받음 2)함수를 결과로 반환] 2가지중 하나라도 만족하는 경우를 말함
     ```
   - 명령형 vs 함수형
     - 개선된 버전에서 total은 immutable로 선언되어 추후 변경의 걱정을 할 필요가 없음
@@ -44,7 +45,7 @@
     <img width="800" alt="스크린샷 2022-10-17 오전 10 53 27" src="https://user-images.githubusercontent.com/10703532/196074119-951b0cde-65d2-4cf2-a27a-d1abeec7491c.png">
     <img width="800" alt="스크린샷 2022-10-17 오전 10 53 32" src="https://user-images.githubusercontent.com/10703532/196074124-6e0fa691-7ab9-48ba-b56f-af50d7f40566.png">
 
-* The Swift compiler
+#### The Swift compiler
   - source code를 실행가능한 object code로 변환. on LLVM
   - **lowering**
 
@@ -78,7 +79,7 @@
   - 기타 툴(fommatter, refactoring tool, documentation generator and syntax highlighter)은 예를 들면 AST와 같은 중간결과물을 사용
     - LLVM 및 Clang 컴파일 도입 이전에는 위의 툴들은 각각 다른 Parser를 사용
 
-* The masic of SIL
+#### The masic of SIL
   - SILGen 혁신 (개인적인 의역 - 새로웠다정도의 의미)
     - 언어적 특성을 알 수 있는 중간 언어로의 번역은 성능개선이나 최적화등을 하는데 테스트 가능하도록 했다
   - **Overflow detection**
@@ -128,3 +129,46 @@
   - Raw SIL, Canocical SIL sample
     - Raw SIL : sample) https://github.com/gizingun/DevLife/blob/master/test.rawsil
     - Canocical SIL : sample) https://github.com/gizingun/DevLife/blob/master/test.sil
+
+#### Implementing a language feature
+Swift는 상세 구현을 최대한 컴파일러가 아닌 라이브러리에 반영함, 예를 들면 **optional** 단순 열거형. 대부분의 기본형들은 전부 라이브러리에 있다.
+(Bool, Int, Double, String, Array, Set, Dictionary, Range 등...)
+이렇게 난해한 swift의 특징을 잘 이해하는 방법은 역시 구현해보는 방법이 최고다 (;;)
+
+- **Building** ifelse
+
+예제에서는 구현을 아래와 같이 R의 형태로 구현
+```
+ifelse(condition, valueTrue, valueFalse)
+```
+<p align="center">
+<img width="1200" alt="스크린샷 2022-10-24 오후 11 27 09" src="https://user-images.githubusercontent.com/10703532/197553056-1fef8a85-98f8-4e4f-8c55-35c8143c4d6b.png">
+</p>
+
+Int만 구현됨 (편의를 위해 삼항연산자를 사용하여 간단히 구현)
+
+<p align="center">
+<img width="1200" alt="스크린샷 2022-10-24 오후 11 27 16" src="https://user-images.githubusercontent.com/10703532/197553460-873d7f1f-bf95-49fa-9b6e-2565078bf65f.png">
+</p>
+
+다른 타입도.. (노가다)
+
+<p align="center">
+<img width="1200" alt="스크린샷 2022-10-24 오후 11 27 22" src="https://user-images.githubusercontent.com/10703532/197553522-6897467e-f747-4250-b324-d7a2001d7706.png">
+</p>
+
+Any를 사용
+- 그러나 typesafe하지 못함 (원하는 타입으로 강제 캐스팅도 필요하고 위험성도 존재)
+
+<p align="center">
+<img width="1200" alt="스크린샷 2022-10-24 오후 11 42 52" src="https://user-images.githubusercontent.com/10703532/197554214-a66ca6db-0a38-4fee-8c0d-3b2884d5952c.png">
+</p>
+
+Generic 사용
+- 인자와 리턴타입입 같을거라는 정보를 포함
+
+<p align="center">
+<img width="1200" alt="스크린샷 2022-10-24 오후 11 44 27" src="https://user-images.githubusercontent.com/10703532/197554657-1254bfe3-d81c-435d-8fd9-5cf7012031b6.png">
+</p>
+
+
