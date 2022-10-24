@@ -145,20 +145,20 @@ ifelse(condition, valueTrue, valueFalse)
 <img width="1200" alt="스크린샷 2022-10-24 오후 11 27 09" src="https://user-images.githubusercontent.com/10703532/197553056-1fef8a85-98f8-4e4f-8c55-35c8143c4d6b.png">
 </p>
 
-Int만 구현됨 (편의를 위해 삼항연산자를 사용하여 간단히 구현)
+    - Int만 구현됨 (편의를 위해 삼항연산자를 사용하여 간단히 구현)
 
 <p align="center">
 <img width="1200" alt="스크린샷 2022-10-24 오후 11 27 16" src="https://user-images.githubusercontent.com/10703532/197553460-873d7f1f-bf95-49fa-9b6e-2565078bf65f.png">
 </p>
 
-다른 타입도.. (노가다)
+    - 다른 타입도.. (노가다)
 
 <p align="center">
 <img width="1200" alt="스크린샷 2022-10-24 오후 11 27 22" src="https://user-images.githubusercontent.com/10703532/197553522-6897467e-f747-4250-b324-d7a2001d7706.png">
 </p>
 
-Any를 사용
-- 그러나 typesafe하지 못함 (원하는 타입으로 강제 캐스팅도 필요하고 위험성도 존재)
+    - Any를 사용
+      - 그러나 typesafe하지 못함 (원하는 타입으로 강제 캐스팅도 필요하고 위험성도 존재)
 
 <p align="center">
 <img width="1200" alt="스크린샷 2022-10-24 오후 11 42 52" src="https://user-images.githubusercontent.com/10703532/197554214-a66ca6db-0a38-4fee-8c0d-3b2884d5952c.png">
@@ -171,4 +171,13 @@ Generic 사용
 <img width="1200" alt="스크린샷 2022-10-24 오후 11 44 27" src="https://user-images.githubusercontent.com/10703532/197554657-1254bfe3-d81c-435d-8fd9-5cf7012031b6.png">
 </p>
 
+- **Deferring execution**
+함수 호출을 지연, autoclosure
+
+
+- Using expressions that can fail 
+rethrow
+@inlinable은 sil에서의 @_transparent와 동일
+
+- Performance
 
