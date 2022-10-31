@@ -164,20 +164,62 @@ ifelse(condition, valueTrue, valueFalse)
 <img width="1200" alt="스크린샷 2022-10-24 오후 11 42 52" src="https://user-images.githubusercontent.com/10703532/197554214-a66ca6db-0a38-4fee-8c0d-3b2884d5952c.png">
 </p>
 
-Generic 사용
-- 인자와 리턴타입입 같을거라는 정보를 포함
+Generic 사용 - 인자와 리턴타입입 같을거라는 정보를 포함
 
 <p align="center">
 <img width="1200" alt="스크린샷 2022-10-24 오후 11 44 27" src="https://user-images.githubusercontent.com/10703532/197554657-1254bfe3-d81c-435d-8fd9-5cf7012031b6.png">
 </p>
 
 - **Deferring execution**
-함수 호출을 지연, autoclosure
 
+<p align="center">
+<img width="1234" alt="스크린샷 2022-10-31 오후 9 23 12" src="https://user-images.githubusercontent.com/10703532/199007209-81625eff-cac4-49b6-8394-a37cc85edad5.png">
+</p>
+<p align="center">
+<img width="1229" alt="스크린샷 2022-10-31 오후 9 23 31" src="https://user-images.githubusercontent.com/10703532/199007247-92b2c61d-62a0-4fd4-b154-cfb70e27a157.png">
+</p>
 
-- Using expressions that can fail 
-rethrow
-@inlinable은 sil에서의 @_transparent와 동일
+함수 호출을 지연, autoclosure 키워드를 통해 매개변수를 자동으로 cloure로 wrap
 
-- Performance
+- **Using expressions that can fail**
 
+<p align="center">
+<img width="1255" alt="스크린샷 2022-10-31 오후 9 30 46" src="https://user-images.githubusercontent.com/10703532/199008595-38a757f3-12ea-45ab-86ad-c178d4bde35b.png">
+</p>
+
+<p align="center">
+<img width="1229" alt="스크린샷 2022-10-31 오후 9 31 57" src="https://user-images.githubusercontent.com/10703532/199008605-3ff8eae8-7c99-4f44-95bf-3ac7d662ee65.png">
+</p>
+
+<p align="center">
+<img width="1235" alt="스크린샷 2022-10-31 오후 9 32 01" src="https://user-images.githubusercontent.com/10703532/199008626-fa910e49-e7a3-40da-a115-50baf8c190e9.png">
+</p>
+
+rethrow 키워드를 통해 매개변수로 전달하는 closure의 error를 caller로 전달
+
+<p align="center">
+<img width="1227" alt="스크린샷 2022-10-31 오후 9 32 08" src="https://user-images.githubusercontent.com/10703532/199008654-57ec1135-72ac-45ae-b6ed-2609897c14ae.png">
+</p>
+
+<p align="center">
+<img width="1232" alt="스크린샷 2022-10-31 오후 9 32 15" src="https://user-images.githubusercontent.com/10703532/199008670-90a46898-16e0-4670-bee1-4703d56fa74b.png">
+</p>
+
+@inlinable은 sil에서의 @_transparent와 동일 (== inline함수)
+
+- **Performance**
+최적화를 알아서 해주기때문에 불필요하게 신경쓸필요 없음. (= 로직이나 readability에 직중가능?)
+
+<p align="center">
+<img width="1229" alt="스크린샷 2022-10-31 오후 9 36 44" src="https://user-images.githubusercontent.com/10703532/199009556-ff67d3af-64fd-4342-ac3f-330f1493db74.png">
+</p>
+
+```
+swift -o -emit-assemly ifelse.swift > ifelse.asm // 어셈블리수준으로 변환
+```
+
+<p align="center">
+<img width="1233" alt="스크린샷 2022-10-31 오후 9 36 52" src="https://user-images.githubusercontent.com/10703532/199009569-77c62fb8-26c3-4071-b812-9c54d24f1da6.png">
+</p>
+
+어셈블리로 변환한 결과는 거의 비슷한걸 볼 수 있음
