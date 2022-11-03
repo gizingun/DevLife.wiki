@@ -20,7 +20,7 @@
     ```
 
   - Swift embraces the philosophy of progressive disclosure, which means you're exposed to only the language complexity you need (?)
-    - 필요한 부분만 파악해서 사용할 수 있록 언어를 잘 만들었다 정도로 이해?
+    - 필요한 부분만 파악해서 사용할 수 있도록 언어를 잘 만들었다 정도로 이해?
   - "Language without borders" "infinitely hackable" 추구 (?)
     - c와 python과 스크립트와 호환성을 높임 : 뒷장에서 살펴보겠지..?
 
