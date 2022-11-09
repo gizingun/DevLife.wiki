@@ -1,4 +1,4 @@
-## Introduction
+
 #### 초기 목표
   - 최신 언어 특성 반영
   - automatic memory management
