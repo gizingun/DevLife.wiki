@@ -7,7 +7,7 @@
 ### iOS
 ***
 * Expert Swift
-  - [Chapter 1: Introduction](https://github.com/gizingun/DevLife/wiki/Section-1%5D-Core-Concpts)
+  - [Chapter 1: Introduction](https://github.com/gizingun/DevLife/wiki/Chapter-1:-Introduction)
 * MetalTutorial
   - [Hello Metal](https://github.com/gizingun/DevLife/wiki/Hello-Metal)
   - [3D Models](https://github.com/gizingun/DevLife/wiki/3D-Models)
