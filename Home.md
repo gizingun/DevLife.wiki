@@ -8,6 +8,8 @@
 ***
 * Expert Swift
   - [Chapter 1: Introduction](https://github.com/gizingun/DevLife/wiki/Chapter-1:-Introduction)
+  - [Chapter 2: Types & Mutation](https://github.com/gizingun/DevLife/wiki/Chapter-2:-Type-&-Mutation)
+
 * MetalTutorial
   - [Hello Metal](https://github.com/gizingun/DevLife/wiki/Hello-Metal)
   - [3D Models](https://github.com/gizingun/DevLife/wiki/3D-Models)
