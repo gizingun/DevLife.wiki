@@ -3,7 +3,7 @@
 Swift type system consists of a small number of fundametal types
   - named types
     * protocols, enumerations, structures and classes
-  - compund types
+  - compound types
     * functions and tuples
 
 The standart library types (Bool, Int, Double, String, Optional, Array and Dictionary) are compositions of fundametal types
