@@ -98,6 +98,6 @@ Enumerations in Swift are quite powerful because they let you associate informat
 Rather than having a property like `isValid`, it's better if you can make your custom type's initializer failable either
   - This explicit failure mode allows you to set up your code so the compiler forces you to check for error
 
-### Copy-on-Write (CoP)
+### Copy-on-Write (CoW)
 
 A resource-management technique used in computer programming to efficiently implement a "duplicate" or "copy" operation on modifiable resources
