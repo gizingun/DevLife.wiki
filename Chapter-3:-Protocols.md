@@ -110,11 +110,11 @@
 
   - Swift can generate conformance to a protocol only if all properties also confirm to that protocol
 
-### Tip & Converntion for delegate pattern
+### Tip & Convention for delegate pattern
 
 * Define the `delegate` as inheriting from AnyObject
 
-* Use `weak` keyword when define a delegate variable
+* Use `weak` keyword when declare a delegate variable
 
 * Methods that return a value are named after the value they return
 
