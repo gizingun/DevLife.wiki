@@ -48,7 +48,7 @@
 
     - Instead, it uses `witness table` (`v-table` or `virtual table`)
 
-    - Every type that implements a protocol gets its own **protocol witness tablr**
+    - Every type that implements a protocol gets its own **protocol witness table**
 
   * Dealing with extensions
 
