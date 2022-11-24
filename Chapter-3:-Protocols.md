@@ -109,3 +109,7 @@
 * Swift generates a synthesized protocol implementation (Equatable, Hashable, Compareable, Codable[Encodable & Decodable])
 
   - Swift can generate conformance to a protocol only if all properties also confirm to that protocol
+
+### Tip for delegate pattern
+
+* Define the `delegate` as inheriting from AnyObject
