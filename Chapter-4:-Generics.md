@@ -1,1 +1,94 @@
-,
+### Generic syntax
+
+#### The function generic
+
+  - The name of T is just user-defined
+  - Once define the type parameter, also can use it in the rest of the function's declaration and body
+  - If function is very generic, it's fine to use single letter type parameter, if not it's best to use more descriptive type name (like **Element**, **Value**, **Output**, etc)
+
+```swift
+func replaceNilValues<T>(from array: [T?], with element: T) -> [T] {
+  array.compactMap {
+    $0 == nil ? element : $0
+  }
+}
+```
+
+  - Swift allows you to add constraints to your generic types
+
+```swift
+func max<T: Comparable>(lhs: T, rhs: T) -> T {
+  return lhs > rhs ? lhs : rhs
+}
+```
+
+#### Generic types
+
+  - Array, dictionaries and Combine publishers are all generic types
+  - Like generic functions, generic types also have type parameters
+
+```swift
+struct Preference<T> {
+  let key: String
+
+  var value: T? {
+    get {
+      UserDefaults.standard.value(forKey: key) as? T
+    } set {
+      UserDefaults.standard.setValue(newValue, forKey: key)
+    }
+  }
+}
+```
+
+  - **specialization** : The process of replacing a type parameter with a concrete type value
+
+```swift
+var volume = Preference<Float>(key: "audioVolume")
+volume.value = 0.5
+```
+
+  - Generic types itself is not a type, more like a blueprint
+    * If you try to use Generic type as the type of variable, you get a compiler error
+
+#### Protocols with associated types (PATs)
+
+  - PATs are structured a little differently
+    * Instead of the generic type being a parameter of the protocol, it's one of the protocol's requirements
+
+```swift
+protocol Request {
+  associatedtype Model
+  func fetch() -> AnyPublisher<Model, Error>
+}
+```
+
+  - Don't need to add typealias as long as use the type when implementing on of the protocol's methods
+    * Swift can infer the associated type
+
+```swift
+struct TextRequest: Request {
+  typealias Model = String
+
+  func fetch() -> AnyPublisher<Model, Error> {
+    Just("")
+      .setFailureType(to: Error.self)
+      .eraseToAnyPublisher()
+  }
+}
+```
+
+```swift
+struct TextRequest: Request {
+  func fetch() -> AnyPublisher<String, Error> {
+    // ...
+  }
+}
+```
+
+  - Like generic types, **PATs are not types**!
+    * The error below is due to Swift needs to have a concrete type to work with at compile-time
+    * Depending on the type parameters, method and property implementations can change, and the object itself can be laid out differently in memory
+
+<img width="1000" src="https://user-images.githubusercontent.com/10703532/204948144-4229cea6-267c-41f1-8c1e-b22fe28384d9.png">
+
