@@ -116,3 +116,14 @@ extension Preference where T: Decodable {
   }
 }
 ```
+
+  * Can also constrain a single method
+
+```swift
+extension Preference {
+  mutating func save(from json: Data) throws where T: Decodable {
+    let decoder = JSONDecoder()
+    self.value = try decoder.decode(T.self, from: json)
+  }
+}
+```
