@@ -10,6 +10,7 @@
   - [Chapter 1: Introduction](https://github.com/gizingun/DevLife/wiki/Chapter-1:-Introduction)
   - [Chapter 2: Types & Mutation](https://github.com/gizingun/DevLife/wiki/Chapter-2:-Type-&-Mutation)
   - [Chapter 3: Protocols](https://github.com/gizingun/DevLife/wiki/Chapter-3:-Protocols)
+  - [Chapter 4: Generics](https://github.com/gizingun/DevLife/wiki/Chapter-4:-Generics)
 
 * MetalTutorial
   - [Hello Metal](https://github.com/gizingun/DevLife/wiki/Hello-Metal)
