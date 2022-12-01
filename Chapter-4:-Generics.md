@@ -92,3 +92,27 @@ struct TextRequest: Request {
 
 <img width="1000" src="https://user-images.githubusercontent.com/10703532/204948144-4229cea6-267c-41f1-8c1e-b22fe28384d9.png">
 
+#### Extending generics
+
+  * Can extends generics, with the added benefit that you get access to the type parameters inside the extension
+
+```swift
+extension Preference {
+  mutating func save(from untypedValue: Any) {
+    if let value = untypedValue as? T {
+      self.value = value
+    }
+  }
+}
+```
+
+  * Like protocol extensions, you can also constrain extensions of generic types
+
+```swift
+extension Preference where T: Decodable {
+  mutating func save(from json: Data) throws {
+    let decoder = JSONDecoder()
+    self.value = try decoder.decode(T.self, from: json)
+  }
+}
+```
