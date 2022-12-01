@@ -1,6 +1,5 @@
-### Generic syntax
 
-#### The function generic
+### The function generic
 
   - The name of T is just user-defined
   - Once define the type parameter, also can use it in the rest of the function's declaration and body
@@ -22,7 +21,7 @@ func max<T: Comparable>(lhs: T, rhs: T) -> T {
 }
 ```
 
-#### Generic types
+### Generic types
 
   - Array, dictionaries and Combine publishers are all generic types
   - Like generic functions, generic types also have type parameters
@@ -51,7 +50,7 @@ volume.value = 0.5
   - Generic types itself is not a type, more like a blueprint
     * If you try to use Generic type as the type of variable, you get a compiler error
 
-#### Protocols with associated types (PATs)
+### Protocols with associated types (PATs)
 
   - PATs are structured a little differently
     * Instead of the generic type being a parameter of the protocol, it's one of the protocol's requirements
@@ -92,7 +91,7 @@ struct TextRequest: Request {
 
 <img width="1000" src="https://user-images.githubusercontent.com/10703532/204948144-4229cea6-267c-41f1-8c1e-b22fe28384d9.png">
 
-#### Extending generics
+### Extending generics
 
   * Can extends generics, with the added benefit that you get access to the type parameters inside the extension
 
@@ -127,7 +126,7 @@ extension Preference {
   }
 }
 ```
-#### Self and meta-types
+### Self and meta-types
 
   - `self` inside an instance method is instance of that type (class, struct, enum ...)
   - `self` in a class method is the class itself - **value of current type**
