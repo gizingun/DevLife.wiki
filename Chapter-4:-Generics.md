@@ -130,5 +130,24 @@ extension Preference {
 #### Self and meta-types
 
   - `self` inside an instance method is instance of that type (class, struct, enum ...)
-  - `self` in a class method is the class itself
+  - `self` in a class method is the class itself - **value of current type**
     * because there is no instance
+
+  - In the example below. "Network" is `meta-type`. (hold all subtypes of Networker)
+```swift
+class Networker {
+  class func whoAmI() {
+    print(self)
+  }
+}
+
+Networker.whoAmI() // "Networker
+```
+
+  - To use a type itself as a value, you need to use **Type.self**
+
+```swift
+let networkerType: Networker.Type = Networker.self
+```
+
+  -
