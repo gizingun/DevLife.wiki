@@ -127,3 +127,8 @@ extension Preference {
   }
 }
 ```
+#### Self and meta-types
+
+  - `self` inside an instance method is instance of that type (class, struct, enum ...)
+  - `self` in a class method is the class itself
+    * because there is no instance
