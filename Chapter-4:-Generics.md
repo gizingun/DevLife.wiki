@@ -150,4 +150,15 @@ Networker.whoAmI() // "Networker
 let networkerType: Networker.Type = Networker.self
 ```
 
-  -
+  - `Self` is always an alias to the concrete type of the scope it appears in
+    * `Self` is useful when you want to return the current concrete type
+
+```swift
+extension Request {
+  func whoAmI() {
+    print(Self.self)
+  }
+}
+
+TextRequest().whoAmI() // "TextRequest
+```
