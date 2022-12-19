@@ -2,6 +2,7 @@
 
 To investigate properties of integers and floating-point numbers
 
+
 ### Representing numbers
 
 In base-10 number (10-radix), `123.75` is representing as
@@ -22,8 +23,7 @@ decimal number is less efficient in terms of space and computing
 
 each digit wastes ```4-log2(10) = 0.678``` bits
 
-
-[Terms]
+##### Terms
   - **MSB** - most significant bit, **LSB** - least significant bit
 
 ### Integers
@@ -37,3 +37,32 @@ Swift supports all the standard integer sizes (Int8, UInt8, Int16, UInt16, Int32
 If you use Int in day-to-day programming, it is 32 bit on older 32-bit hardware and 64 bits on 64-bit hardware
 
 Swift will halt when meet a overflow (if use `&` with operation prefix, swift won't halt)
+
+#### Protocol oriented integers
+
+Swift's integer types are _struct_-based values that wrap an LLVM numeric built-in type.
+- Can define properties and methods and conform to protocols
+
+##### Integer's protocol hierarchy
+<p align="center">
+<img width="665" src="https://user-images.githubusercontent.com/10703532/208351926-940a2c49-a708-4b06-972d-75138a3cdd7e.png">
+</p>
+
+<p align="center">
+<img width="388" src="https://user-images.githubusercontent.com/10703532/208352186-81eb0263-1e84-4b3d-a441-3a7430f978a9.png">
+</p>
+
+
+#### Two's complement
+
+All modern hardware uses two's complement representation
+  * every bit pattern has a unique value 
+  * Also, addition and subtraction use the same hardware circuit
+
+<p align="center">
+<img width="483" src="https://user-images.githubusercontent.com/10703532/208352962-db85eb93-9758-4f98-906a-361769d98967.png">
+</p>
+
+##### Ref
+https://st-lab.tistory.com/189
+
