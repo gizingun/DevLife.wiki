@@ -63,6 +63,17 @@ All modern hardware uses two's complement representation
 <img width="483" src="https://user-images.githubusercontent.com/10703532/208352962-db85eb93-9758-4f98-906a-361769d98967.png">
 </p>
 
+#### Endian operations
+
+The term of `endian` comes from "Gulliver's Travels"
+- Two competing ideologies whether should crack the little end or big end of an egg.
+
+In computer number representation, the endian describes whether the smallest or largest byte appears first or last
+
+Everything in a hardware echosystem like Apple's is little-endian, but you'll find needing to deal with both endians. (ex PNG format)
+
+Swift integer types make it easy. (Thanks to `BinaryInteger` protocol)
+
 ##### Ref
 https://st-lab.tistory.com/189
 
