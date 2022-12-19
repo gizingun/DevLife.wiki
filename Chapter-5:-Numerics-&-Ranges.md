@@ -13,7 +13,7 @@ In base-10 number (10-radix), `123.75` is representing as
 
 Computer transistors act like high-speed switches that can either on or off (be matched to `1` or `0`)
 
-if `123.75` represented in binary (2-radix)
+If `123.75` represented in binary (2-radix)
 
 <p align="center">
 <img width="497" src="https://user-images.githubusercontent.com/10703532/208335071-ef932e68-4486-4f63-bab4-41c82b2602cc.png">
