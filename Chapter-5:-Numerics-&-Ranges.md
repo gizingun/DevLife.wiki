@@ -201,3 +201,43 @@ About `ulp`
 
 About `subnormal`
 - http://egloos.zum.com/studyfoss/v/4960394
+
+### Full generic programming with floating-point
+
+`BinaryFloatingPoint` protocol is useful but lacks methods, such as logs, exponents, trig functions
+
+If you want to go further, use `Numerics` package
+  - https://www.swift.org/blog/numerics/
+
+The Swift Numerics package adds important protocols to the standard library (including `AlgebraicField`, `ElementaryFunctions`, `RealFunctions` and `Real`)
+
+<p align="center">
+<img width="506" src="https://user-images.githubusercontent.com/10703532/208673836-8a0ae658-7814-453e-9861-456c5d626087.png">
+</p>
+
+Numeric package make empty protocol called `Real` that combines all the interesting protocols (so you can write generic numeric algorithms)
+```swift
+func compute<RealType: Real>(input: RealType) -> RealType {
+  // ...
+}
+```
+
+example) In Numeric package > Float16+Real.swift
+```swift
+@available(macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, *)
+extension Float16: Real {
+  @_transparent
+  public static func cos(_ x: Float16) -> Float16 {
+    Float16(.cos(Float(x)))
+  }
+  
+  @_transparent
+  public static func sin(_ x: Float16) -> Float16 {
+    Float16(.sin(Float(x)))
+  }
+.
+.
+.
+```
+
+The Swift Numerics package also introduces a `Complex` number type that consists of two floating-point types conforming to `Real`
