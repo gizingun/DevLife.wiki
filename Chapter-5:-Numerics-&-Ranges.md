@@ -154,7 +154,50 @@ The exponent is computed by taking a **bias** value and subtracting the magnitud
 <img width="578" src="https://user-images.githubusercontent.com/10703532/208657420-847612e0-4fbc-4808-abce-2ae2f2e8419b.png">
 </p>
 
+#### Subnormals
+
+Values can either be **normal** or **subnormal** or neither in the case of zero
+  - A subnormal assumes the zero leading bit and support really small numbers
+  - Subnormal numbers were a controversial part of the IEEE-754 spec
+    * implemented on Intel and newer ARM devices, not implemented on all version of ARM (ARMv7 and earlier)
+
+#### Special values
+
+Floating-point numbers can represent special values that integers can't
+  - infinity, NaN, Signaling NaN, greatestFiniteMagnitude, leastNomalMagnitude, leastNonzeroMagnitude
+    * signaling NaN : may cause a hardware trap if operate on it (but, Many hardware will immediately convert a signaling NaN into a quite one)
+
+#### What is ulp?
+  - unit of least precision
+
+The code below is will happen the value is large enough
+```swift
+if value == value + 1 { 
+  fatalError("Can this happen?") 
+}
+```
+```swift
+let testValue = Float16.greatestFiniteMagnitude // 6604 (ulp is 32)
+if testValue == testValue - 1 {
+  fatalError("Can this happen?")
+}
+```
+
+Although `BinaryFloatingPoint` types are great for overall range and precision, they're ill-suited to things like currency
+  - Should use `Decimal` type : can represent 0.1 exactly
+
 ###### Ref
 
+About float
 - https://m.blog.naver.com/winzone/70175202044
 - https://codetorial.net/articles/floating_point.html
+- https://zeddios.tistory.com/481
+
+About `isCanonical`
+- https://developer.apple.com/documentation/swift/floatingpoint/iscanonical
+
+About `ulp`
+- https://developer.apple.com/documentation/swift/floatingpoint/ulp
+
+About `subnormal`
+- http://egloos.zum.com/studyfoss/v/4960394
