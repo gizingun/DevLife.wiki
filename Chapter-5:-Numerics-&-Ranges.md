@@ -124,3 +124,37 @@ extension FixedWidthInteger {
   }
 }
 ```
+
+### Floating-point
+
+#### The floating-point protocols
+
+<p align="center">
+<img width="644" src="https://user-images.githubusercontent.com/10703532/208647782-7309b517-f215-4208-a4d8-d59a090fd5be.png">
+</p>
+
+
+#### Uderstanding IEEE-754
+
+The idea of variable precision
+
+`(-1 ^ sign) * significand * (radix ^ exponent)`
+
+<p align="center">
+<img width="668" src="https://user-images.githubusercontent.com/10703532/208649509-7a32987d-2a16-4548-9fb6-0dd509dd2a54.png">
+</p>
+
+For any `BinaryFloatingPoint`, the radix is two
+  - A radix of two is a very efficient but can't exactly represent some common numbers such as 0.1
+
+The exponent is computed by taking a **bias** value and subtracting the magnitude of the exponent bits
+  - `bias = 2 ^ (exponentBitCount - 1) - 1`
+
+<p align="center">
+<img width="578" src="https://user-images.githubusercontent.com/10703532/208657420-847612e0-4fbc-4808-abce-2ae2f2e8419b.png">
+</p>
+
+###### Ref
+
+- https://m.blog.naver.com/winzone/70175202044
+- https://codetorial.net/articles/floating_point.html
