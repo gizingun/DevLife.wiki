@@ -63,6 +63,9 @@ All modern hardware uses two's complement representation
 <img width="483" src="https://user-images.githubusercontent.com/10703532/208352962-db85eb93-9758-4f98-906a-361769d98967.png">
 </p>
 
+###### Ref
+https://st-lab.tistory.com/189
+
 #### Endian operations
 
 The term of `endian` comes from "Gulliver's Travels"
@@ -74,6 +77,50 @@ Everything in a hardware echosystem like Apple's is little-endian, but you'll fi
 
 Swift integer types make it easy. (Thanks to `BinaryInteger` protocol)
 
-##### Ref
-https://st-lab.tistory.com/189
+#### Arithmetic operations
 
+`AdditiveArithmetic` and `Numeric` protocol give basic addition, subtraction and multiplication
+
+`FixedWidthInteger` introduces the notion of operations that wrap
+  * ex) `UInt8.max + 1` will halt program, but `UInt8.max &+ 1` will wrap it around back to zero
+  * `&+` operation is not fast. because of compiler need additional checks
+
+##### Bit Reverse operation
+
+`Divide and conquer` approach
+
+[v1]
+
+```swift
+private extension UInt8 {
+  mutating func reverseBits() {
+    self = (0b11110000 & self) >> 4 | (0b00001111 & self) << 4
+    self = (0b11001100 & self) >> 2 | (0b00110011 & self) << 2
+    self = (0b10101010 & self) >> 1 | (0b01010101 & self) << 1
+  }
+}
+
+extension FixedWidthInteger {
+  var bitReversedV1: Self {
+    var reversed = byteSwapped
+    withUnsafeMutableBytes(of: &reversed) { buffer in
+      buffer.indices.forEach { buffer[$0].reverseBits() }
+    }
+    return reversed
+  }
+}
+```
+
+[Improved]
+```swift
+extension FixedWidthInteger {
+  var bitReversed: Self {
+    precondition(MemoryLayout<Self>.size <= MemoryLayout<UInt64>.size)
+    var reversed = UInt64(truncatingIfNeeded: self.byteSwapped)
+    reversed = (reversed & 0xf0f0f0f0f0f0f0f0) >> 4 | (reversed & 0x0f0f0f0f0f0f0f0f) << 4
+    reversed = (reversed & 0xcccccccccccccccc) >> 2 | (reversed & 0x3333333333333333) << 2
+    reversed = (reversed & 0xaaaaaaaaaaaaaaaa) >> 1 | (reversed & 0x5555555555555555) << 1
+    return Self(truncatingIfNeeded: reversed)
+  }
+}
+```
