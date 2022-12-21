@@ -182,6 +182,9 @@ if testValue == testValue - 1 {
   fatalError("Can this happen?")
 }
 ```
+<p align="center">
+<img width="773" src="https://user-images.githubusercontent.com/10703532/208797597-4e227997-1107-4e41-b149-cb3b37795340.png">
+</p>
 
 Although `BinaryFloatingPoint` types are great for overall range and precision, they're ill-suited to things like currency
   - Should use `Decimal` type : can represent 0.1 exactly
