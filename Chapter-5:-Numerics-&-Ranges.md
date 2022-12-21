@@ -167,7 +167,7 @@ Floating-point numbers can represent special values that integers can't
   - infinity, NaN, Signaling NaN, greatestFiniteMagnitude, leastNomalMagnitude, leastNonzeroMagnitude
     * signaling NaN : may cause a hardware trap if operate on it (but, Many hardware will immediately convert a signaling NaN into a quite one)
 
-#### What is ulp?
+#### What is `ulp`?
   - unit of least precision
 
 The code below is will happen the value is large enough
