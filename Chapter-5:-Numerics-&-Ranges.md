@@ -244,3 +244,7 @@ extension Float16: Real {
 ```
 
 The Swift Numerics package also introduces a `Complex` number type that consists of two floating-point types conforming to `Real`
+
+#### What is the Mandelbrot set?
+
+A collection of complex numbers are not diverged even if repeatedly squared
