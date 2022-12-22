@@ -248,3 +248,38 @@ The Swift Numerics package also introduces a `Complex` number type that consists
 #### What is the Mandelbrot set?
 
 A collection of complex numbers are not diverged even if repeatedly squared
+
+### What is SIMD?
+
+Single-Instruction-Multiple-Data (SIMD)
+
+<p align="center">
+<img width="682" src="https://user-images.githubusercontent.com/10703532/209054457-b4e5ee88-0683-4424-8168-55295a8bf612.png">
+</p>
+
+###### Ref
+- https://m.blog.naver.com/fs0608/221650925743
+
+### Range
+
+Range is a generic struct with a `lower` and `upper` of type `Bound` that conforms to Comparable
+- Part of the ever extensible, standard library
+
+Partial Range
+
+<p align="center">
+<img width="945" src="https://user-images.githubusercontent.com/10703532/209055145-357776c0-cb7a-4796-ad06-1b76a947a95e.png">
+</p>
+
+
+#### Range expressions
+
+If writing a function that takes a range as an input, It's recommended to use the `RangeExpression` protocol
+- `RangeExpression` can be used to unify the different range types
+
+<p align="center">
+<img width="647" alt="스크린샷 2022-12-22 오후 1 20 49" src="https://user-images.githubusercontent.com/10703532/209055157-bbbcefff-1c7a-43ba-8e51-29851b2cbdc4.png">
+</p>
+
+
+
