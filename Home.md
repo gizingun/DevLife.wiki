@@ -14,6 +14,7 @@
   - [Chapter 4: Generics](https://github.com/gizingun/DevLife/wiki/Chapter-4:-Generics)
   - [Chapter 5: Numerics & Ranges](https://github.com/gizingun/DevLife/wiki/Chapter-5:-Numerics-&-Ranges)
   - [Chapter 6: Sequences, Collections & Alghrithms](https://github.com/gizingun/DevLife/wiki/Capter-6:-Sequences,-Collections-&-Algorithms)
+  - [Chapter 7: Strings](https://github.com/gizingun/DevLife/wiki/Chapter-7:-Strings)
 
 
 * MetalTutorial
