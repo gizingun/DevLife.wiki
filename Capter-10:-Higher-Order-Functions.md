@@ -25,6 +25,14 @@ map, compactMap, flatMap, filter, reduce, sorted, split
 
 `reduce` : merge a group of elements
 
+`sorted` : sorts an array of elements
+
+* The Swift standard library, use "Timsort", whith is a stable sorting algorithm
+
+  - Here, stable means that if two elements have the same ordering score, then the order in which they appeared in the original set is maintained in the final ordered result
+
+`split` : Split a string into pieces based on a given condition (like `components(separatedBy:)`)
+
 
 ### As a return type
 
