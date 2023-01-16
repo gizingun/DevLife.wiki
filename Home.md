@@ -16,6 +16,8 @@
   - [Chapter 6: Sequences, Collections & Alghrithms](https://github.com/gizingun/DevLife/wiki/Capter-6:-Sequences,-Collections-&-Algorithms)
   - [Chapter 7: Strings](https://github.com/gizingun/DevLife/wiki/Chapter-7:-Strings)
   - [Chapter 8: Codable](https://github.com/gizingun/DevLife/wiki/Capter-8:-Codable)
+  - [Chapter 9: Unsafe]
+  - [Chapter 10: Higher-Order Functions](https://github.com/gizingun/DevLife/wiki/Capter-10:-High-Order-Functions)
 
 
 * MetalTutorial
