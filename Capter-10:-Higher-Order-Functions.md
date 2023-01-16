@@ -1,1 +1,1 @@
-### High-Order Functions
+### Higher-Order Functions
