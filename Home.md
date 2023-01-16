@@ -15,6 +15,7 @@
   - [Chapter 5: Numerics & Ranges](https://github.com/gizingun/DevLife/wiki/Chapter-5:-Numerics-&-Ranges)
   - [Chapter 6: Sequences, Collections & Alghrithms](https://github.com/gizingun/DevLife/wiki/Capter-6:-Sequences,-Collections-&-Algorithms)
   - [Chapter 7: Strings](https://github.com/gizingun/DevLife/wiki/Chapter-7:-Strings)
+  - [Chapter 8: Codable](https://github.com/gizingun/DevLife/wiki/Capter-8:-Codable)
 
 
 * MetalTutorial
