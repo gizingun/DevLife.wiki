@@ -2,6 +2,7 @@
 
 Learn how swift can control `Pointer`
 
+
 ### What is `Safe` code in Swift?
 
 Swift is a memory-safe and type-safe language.
