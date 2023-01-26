@@ -13,3 +13,46 @@ Safe code means the behavior is always expected even if the input is unexpected
 
 - Crashing is considered a safe behavior if the input is not allowed
 
+### Memory layout
+
+Each type has `size`, `alignment` and `stride` that control how its memory is allocated.
+
+The compiler actively tries to avoid `misaligned` value
+
+### Trivial types
+
+In Swift, `Int`, `Float`, `Double` and `Bool` are all trivial types
+
+#### Ordering properties
+
+```swift
+struct IntBoolStruct {
+  var intValue: Int
+  var boolValue: Bool
+}
+
+MemoryLayout<IntBoolStruct>.size // 9
+MemoryLayout<IntBoolStruct>.alignment // 8
+MemoryLayout<IntBoolStruct>.stride // 16
+```
+
+<p align="center">
+<img width="650" alt="스크린샷 2023-01-26 오후 3 53 39" src="https://user-images.githubusercontent.com/10703532/214774863-7289b38d-444f-428c-a239-92345754ae46.png">
+</p>
+
+```swift
+struct BoolIntStruct {
+  var boolValue: Bool
+  var intValue: Int
+}
+
+MemoryLayout<IntBoolStruct>.size // 16
+MemoryLayout<IntBoolStruct>.alignment // 8
+MemoryLayout<IntBoolStruct>.stride // 16
+```
+
+<p align="center">
+<img width="700" alt="스크린샷 2023-01-26 오후 3 53 44" src="https://user-images.githubusercontent.com/10703532/214774874-0e2e006b-d6c7-4cb1-9080-c548c339d297.png">
+</p>
+
+For the struct to be aligned, all the properties inside it must also be aligned.
