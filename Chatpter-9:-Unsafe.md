@@ -56,3 +56,14 @@ MemoryLayout<IntBoolStruct>.stride // 16
 </p>
 
 For the struct to be aligned, all the properties inside it must also be aligned.
+
+#### Allocating for alignment
+```swift
+struct EmptyStruct {}
+
+MemoryLayout<EmptyStruct>.size    // 0
+MemoryLayout<EmptyStruct>.alignment    // 1
+MemoryLayout<EmptyStruct>.stride    // 1
+```
+
+Anything in memory should have a size. Thus, one byte is allocated to the EmptyStruct (this value is represented in the stride)
