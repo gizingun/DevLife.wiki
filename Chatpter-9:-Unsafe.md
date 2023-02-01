@@ -228,4 +228,23 @@ let bufferPointer = UnsafeBufferPointer(
 for (offset, value) in bufferPointer.enumerated() {
   print("value \(offset): \(value)")
 }
+
+// value 0: 10001
+// value 1: 10002
+// value 2: 10003
+// value 3: 10004
 ```
+
+Once you create a raw pointer, you can bind it to a type by ceating a typed pointer and use it normally
+Also, you can rebind a typed pointer to a different type.
+
+### Memory binding
+
+Memory binding means specifying an area in memory as a value of a specific type
+
+- Type punning
+- Related types
+- Strict aliasing
+- Layout compatibility
+
+#### Punning
