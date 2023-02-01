@@ -67,3 +67,35 @@ MemoryLayout<EmptyStruct>.stride    // 1
 ```
 
 Anything in memory should have a size. Thus, one byte is allocated to the EmptyStruct (this value is represented in the stride)
+
+#### Reference types
+
+Reference types have a quite difference memory layout. When you have a pointer of such a type, you're pointing to a reference of that value and **not** the value itself
+
+```swift
+class IntBoolClass {
+  var intValue: Int = 0
+  var boolValue: Bool = false
+}
+
+MemoryLayout<IntBoolClass>.size       // returns 8
+MemoryLayout<IntBoolClass>.alignment  // returns 8
+MemoryLayout<IntBoolClass>.stride     // returns 8
+
+class BoolIntClass {
+  var boolValue: Bool = false
+  var intValue: Int = 0
+}
+
+MemoryLayout<BoolIntClass>.size       // returns 8
+MemoryLayout<BoolIntClass>.alignment  // returns 8
+MemoryLayout<BoolIntClass>.stride     // returns 8
+
+class EmptyClass {}
+
+MemoryLayout<EmptyClass>.size       // returns 8
+MemoryLayout<EmptyClass>.alignment  // returns 8
+MemoryLayout<EmptyClass>.stride     // returns 8
+```
+
+### Pointer types
