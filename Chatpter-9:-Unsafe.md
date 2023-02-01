@@ -248,3 +248,30 @@ Memory binding means specifying an area in memory as a value of a specific type
 - Layout compatibility
 
 #### Punning
+
+Type punning is when a part of memory is bound to a type, then you bind it to a different and unrelated type
+
+```swift
+let rawPointer = UnsafeMutableRawPointer.allocate(byteCount: 2, alignment: 2)
+defer {
+  rawPointer.deallocate()
+}
+
+let float16Pointer = rawPointer.bindMemory(to: Float16.self, capacity: 1)
+let uint8Pointer = rawPointer.bindMemory(to: UInt8.self, capacity: 2)
+
+float16Pointer.pointee = 0xABC0 // 43968
+
+uint8Pointer.pointee // 0x5E = 94
+uint8Pointer.advanced(by: 1).pointee // 0x79 = 121
+```
+
+#### Related types
+
+To rebind from one type to another type safely, both types should be `related` and `layout compatible`, and should respect `strict aliasing` rules
+
+To say two types are related
+- Both types are identical or one is a `typealias` of the other
+- One type may be a tuple, a struct of an enum that contains the other type
+- One type may be an existential (a protocol) that conforming types will contain the other type
+- Both types are classes, and one is a subclass of the other
