@@ -99,3 +99,100 @@ MemoryLayout<EmptyClass>.stride     // returns 8
 ```
 
 ### Pointer types
+
+Swift provide different pointer type. (Each own control safety level or unsafety levels)
+
+**Raw Pointer**
+* basic pointer on a specific byte
+* can't work on reference or non-trivial types
+  - UnsafeRawPointer / UnsafeRawBufferPointer = read only
+  - UnsafeMutableRawPointer / UnsafeMutableRawBufferPointer = for read & write
+
+**Typed Pointer**
+* knows the type of the object it points at
+  - UnsafePointer<Type> / UnsafeBufferPointer<Type> = read only
+  - UnsafeMutablePointer<Type> / UnsafeMutableBufferPointer<Type> = for read & write
+
+#### Raw Pointers
+
+```swift
+var int16Value: UInt16 = 0x1122 // 4386
+MemoryLayout.size(ofValue: int16Value) // 2
+MemoryLayout.stride(ofValue: int16Value) // 2
+MemoryLayout.alignment(ofValue: int16Value) // 2
+```
+
+```swift
+let int16bytesPointer = UnsafeMutableRawPointer.allocate(
+  byteCount: 2,
+  alignment: 2)
+defer {
+  int16bytesPointer.deallocate()
+}
+int16bytesPointer.storeBytes(of: 0x1122, as: UInt16.self)
+```
+
+For pointers, you're taking care of everything (allocating the memory and deallocating it)
+
+```swift
+let firstByte = int16bytesPointer.load(as: UInt8.self)  // 34 (0x22)
+
+let offsetPointer = int16bytesPointer + 1
+let secondByte = offsetPointer.load(as: UInt8.self)     // 17 (0x11)
+```
+This is because value are stored in `little-endian` format in most of apple devices
+
+#### Unsafety of raw pointers
+
+Swift won't stop because it's your responsibility
+
+```swift
+let offsetPointer2 = int16bytesPointer + 2
+let thirdByte = offsetPointer2.load(as: UInt8.self)  // Undefined
+```
+
+```swift
+offsetPointer2.storeBytes(of: 0x3344, as: UInt16.self)
+```
+
+Misaligned error
+- Reading the value using a type that has an alignment of two from an address in odd location
+
+```swift
+let offsetPointer = int16bytesPointer + 1
+let misalignedUInt16 = offsetPointer.load(as: UInt16.self)
+
+// Fatal error: load from misaligned raw pointer
+```
+
+#### Raw buffer pointers
+```swift
+let size = MemoryLayout<UInt>.size // 8
+let alignment = MemoryLayout<UInt>.alignment // 8
+
+let bytesPointer = UnsafeMutableRawPointer.allocate(
+  byteCount: size,
+  alignment: alignment)
+defer {
+  bytesPointer.deallocate()
+}
+bytesPointer.storeBytes(of: 0x0102030405060708, as: UInt.self)
+
+
+let bufferPointer = UnsafeRawBufferPointer(
+  start: bytesPointer,
+  count: 8)
+for (offset, byte) in bufferPointer.enumerated() {
+  print("byte \(offset): \(byte)")
+}
+
+
+// byte 0: 8
+// byte 1: 7
+// byte 2: 6
+// byte 3: 5
+// byte 4: 4
+// byte 5: 3
+// byte 6: 2
+// byte 7: 1
+```
