@@ -275,3 +275,10 @@ To say two types are related
 - One type may be a tuple, a struct of an enum that contains the other type
 - One type may be an existential (a protocol) that conforming types will contain the other type
 - Both types are classes, and one is a subclass of the other
+
+#### Strict aliasing
+
+If you have two pointers of value or class type, the both must be related. This means that changing the value of one pointer changes the other pointer in the same way
+
+One reason it's important to ensure the two types are `related` and not only `layout compatible` is to make sure that compiler optimizations don't break your code in future version
+
