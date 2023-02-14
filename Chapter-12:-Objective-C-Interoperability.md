@@ -22,4 +22,6 @@ Make bridging header and configuration it in project settings
 
 Just use annotation `@objc`
 - Swift automatically synthesized this Objective-C property to mirror the Swift counterpart you've annoted `@obc`
-- `@obj` annotation is only appied to an extension of a class
+- `@obj` annotation is only appied to an extension of a class 
+- `@objc(`Function Name`)` : full name exposed to Objective-C code 
+- `@objcMember` : automatically exposed to Objective-C (all of its members)
