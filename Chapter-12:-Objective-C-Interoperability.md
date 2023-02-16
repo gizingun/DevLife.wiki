@@ -5,7 +5,7 @@ Bridging and umbrella do the same thing, in essence
 
 #### Umbrella header
 
-The ` master` header(file) for a framework
+The `master` header(file) for a framework
 - In the context of a framework, it tells its consumers which framework portions are publicly available without the headers needing to be manually imported one by one
 
 #### Briding header
