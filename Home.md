@@ -20,7 +20,7 @@
   - [Chapter 10: Higher-Order Functions](https://github.com/gizingun/DevLife/wiki/Capter-10:-Higher-Order-Functions)
   - [Chapter 11: Functional Reactive Programmig](https://github.com/gizingun/DevLife/wiki/Capter-11:-Functional-Reactive-Programming)
   - [Chapter 12: Objective-C Interoperability](https://github.com/gizingun/DevLife/wiki/Chapter-12:-Objective-C-Interoperability)
-
+  - [Chppter 14: API Design Tips & Tricks](https://github.com/gizingun/DevLife/wiki/Chapter-14:-API-Design-Tips-&-Tricks)
 
 * MetalTutorial
   - [Hello Metal](https://github.com/gizingun/DevLife/wiki/Hello-Metal)
