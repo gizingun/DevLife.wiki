@@ -105,6 +105,13 @@ class SearchBar: UIControl {
     set { textField[keyPath: keyPath] = newValue }
   }
 }
+
+
+let searchBar = SearchBar(...)
+searchBar.isEnabled = true
+searchBar.returnKeyType = .go
+searchBar.keyboardType = .emailAddress
+// etc, etc...
 ```
 
 #### Dynamic member lookup
